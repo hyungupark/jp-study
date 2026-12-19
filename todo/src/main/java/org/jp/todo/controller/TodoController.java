@@ -35,17 +35,23 @@ public class TodoController {
     @Schema(name = "INSERT TODO")
     @PostMapping("/inert")
     public String insertIdData(@Valid @RequestBody TodoDTO tododto) {
-        return this.todoService.inserteTodoById(tododto);
+        return this.todoService.insertTodoById(tododto);
     }
 
-    @Schema(name = "UPDATE TODO")
-    @PutMapping("/upsert/{no}/{id}/{catnum}")
+    @Schema(name = "UPDATE TODO STATUS")
+    @PutMapping("/update")
     public String updateIdData(
-            @PathVariable("id") Integer id,
-            @PathVariable("no") Integer no,
-            @PathVariable("catnum") Integer catnum
+            @RequestBody TodoDTO tododto
     ) {
-        return this.todoService.updateTodoById(id, no, catnum);
+        return this.todoService.updateTodoById(tododto);
+    }
+
+    @Schema(name = "UPDATE CATEGORY ID")
+    @PutMapping("/updateCategory")
+    public String updateTodoByCategoryId(
+            @RequestBody TodoDTO tododto
+    ) {
+        return this.todoService.updateTodoByCategoryId(tododto);
     }
 
 }

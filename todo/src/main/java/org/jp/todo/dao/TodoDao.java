@@ -13,12 +13,13 @@ public interface TodoDao {
 
     TodoVO selectTodoById(Integer id);
 
+    int selectCategoryID(TodoDTO tododto);
+
     int deleteTodoById(Integer id);
 
-    int inserteTodoById(TodoDTO tododto);
+    int insertTodoById(TodoDTO tododto);
 
-    int updateTodoById(Integer id);
+    int updateTodoById(TodoDTO tododto);
 
-    int updateTodoByIdCAT(Integer id, Integer no, Integer catnum);
-
+    int updateTodoByCategoryId(TodoDTO tododto);
 }

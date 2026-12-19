@@ -37,27 +37,36 @@ public class TodoServiceImpl implements TodoService {
     }
 
     @Override
-    public String updateTodoById(Integer id, Integer no, Integer catnum) {
-        if (no == 1) {
-            int effectedRow = todoDao.updateTodoByIdCAT(id, no, catnum);
+    public String updateTodoById(TodoDTO tododto) {
+            int effectedRow = todoDao.updateTodoById(tododto);
             if (effectedRow > 0) {
-                return "Data has been updated " + id;
+                return "Data has been updated " + tododto.getId();
             }
-        } else if (no == 2) {
-            int effectedRow = todoDao.updateTodoById(id);
-            if (effectedRow > 0) {
-                return "Data has been updated " + id;
-            }
-        }
-
         return "No data has been updated";
     }
 
     @Override
-    public String inserteTodoById(TodoDTO tododto) {
-        int effectRow = todoDao.inserteTodoById(tododto);
-        if (effectRow > 0) {
-            return "Data has been created";
+    public String updateTodoByCategoryId(TodoDTO tododto) {
+            int effectedRow = todoDao.updateTodoByCategoryId(tododto);
+            if (effectedRow > 0) {
+                return "Data has been updated " + tododto.getId();
+            }
+        return "No data has been updated";
+    }
+
+    @Override
+    public String insertTodoById(TodoDTO tododto) {
+
+        int num = todoDao.selectCategoryID(tododto);
+
+        if (num > 0) {
+
+            int effectRow = todoDao.insertTodoById(tododto);
+            if (effectRow > 0) {
+                return "Data has been created";
+            }
+        } else if ( num == 0 ) {
+            return "The Category ID don't exist";
         }
         return "Data has been not created";
     }

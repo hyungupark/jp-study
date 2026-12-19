@@ -12,8 +12,9 @@ public interface TodoService {
 
     String deleteTodoById(Integer id);
 
-    String inserteTodoById(TodoDTO todoDTO);
+    String updateTodoById(TodoDTO tododto);
 
-    String updateTodoById(Integer id, Integer no, Integer catnum);
+    String updateTodoByCategoryId(TodoDTO tododto);
 
+    String insertTodoById(TodoDTO todoDTO);
 }
