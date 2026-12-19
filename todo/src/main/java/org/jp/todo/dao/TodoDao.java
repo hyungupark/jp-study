@@ -10,10 +10,15 @@ import java.util.List;
 public interface TodoDao {
 
     List<TodoVO> selectTodoList();
+
     TodoVO selectTodoById(Integer id);
+
     int deleteTodoById(Integer id);
+
     int inserteTodoById(TodoDTO tododto);
+
     int updateTodoById(Integer id);
-    int updateTodoByIdCAT(Integer id,Integer no, Integer catnum);
+
+    int updateTodoByIdCAT(Integer id, Integer no, Integer catnum);
 
 }

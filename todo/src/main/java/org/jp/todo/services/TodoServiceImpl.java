@@ -16,7 +16,10 @@ public class TodoServiceImpl implements TodoService {
 
     @Override
     public List<TodoDTO> getAllData() {
-        return todoDao.selectTodoList().stream().map(TodoVO::toDto).toList();
+        return todoDao.selectTodoList()
+                .stream()
+                .map(TodoVO::toDto)
+                .toList();
     }
 
     @Override
@@ -35,13 +38,12 @@ public class TodoServiceImpl implements TodoService {
 
     @Override
     public String updateTodoById(Integer id, Integer no, Integer catnum) {
-
         if (no == 1) {
             int effectedRow = todoDao.updateTodoByIdCAT(id, no, catnum);
             if (effectedRow > 0) {
                 return "Data has been updated " + id;
             }
-        }else if (no == 2) {
+        } else if (no == 2) {
             int effectedRow = todoDao.updateTodoById(id);
             if (effectedRow > 0) {
                 return "Data has been updated " + id;
@@ -53,13 +55,11 @@ public class TodoServiceImpl implements TodoService {
 
     @Override
     public String inserteTodoById(TodoDTO tododto) {
-
         int effectRow = todoDao.inserteTodoById(tododto);
         if (effectRow > 0) {
             return "Data has been created";
         }
         return "Data has been not created";
     }
-
 
 }

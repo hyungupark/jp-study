@@ -5,48 +5,53 @@
 <mapper namespace="org.jp.todo.dao.TodoDao">
 
     <select id="selectTodoList" resultType="org.jp.todo.dao.vo.TodoVO">
-        SELECT
-            B.NAME,
-            A.TITLE,
-            A.CONTENT,
-            A.COMPLETED,
-            A.CREATED_AT as createdAt
-          FROM TODO A LEFT OUTER JOIN CATEGORY B
-        ON A.CATEGORY_ID = B.ID
+        SELECT b.NAME          AS NAME
+             , a.TITLE         AS TITLE
+             , a.CONTENT       AS CONTENT
+             , a.COMPLETED     AS COMPLETED
+             , a.CREATED_AT    AS CREATED_AT
+          FROM TODO a
+               INNER JOIN CATEGORY b
+                   ON b.ID = a.CATEGORY_ID
     </select>
 
     <select id="selectTodoById" parameterType="int" resultType="org.jp.todo.dao.vo.TodoVO">
-        SELECTa
-            CATEGORY_name as categoryId,
-            TITLE,
-            CONTENT,
-            COMPLETED,
-            CREATED_AT as createdAt
-        FROM TODO
-        WHERE id = #{id}
+        SELECT CATEGORY_NAME    AS CATEGORY_ID
+             , TITLE            AS TITLE
+             , CONTENT          AS CONTENT
+             , COMPLETED        AS COMPLETED
+             , CREATED_AT       AS CREATED_AT
+          FROM TODO
+         WHERE ID = #{id}
     </select>
 
     <delete id="deleteTodoById" parameterType="int">
         DELETE FROM TODO
-         WHERE id = #{id}
+         WHERE ID = #{id}
     </delete>
 
     <update id="updateTodoById" parameterType="int">
         UPDATE TODO
-        SET completed = true
-        WHERE id = #{id}
+           SET COMPLETED = true
+         WHERE ID = #{id}
     </update>
 
     <update id="updateTodoByIdCAT" parameterType="int">
         UPDATE TODO
-        SET CATEGORY_ID = #{catnum}
-        WHERE id = #{id}
+           SET CATEGORY_ID = #{catnum}
+         WHERE ID = #{id}
     </update>
 
     <insert id="inserteTodoById" parameterType="org.jp.todo.dto.TodoDTO">
-        INSERT INTO todo (title, content, CATEGORY_ID)
-        VALUES (#{title}, #{content}, #{categoryCode});
+        INSERT INTO TODO (
+              TITLE
+            , CONTENT
+            , CATEGORY_ID
+        ) VALUES (
+              #{title}
+            , #{content}
+            , #{categoryCode}
+        )
     </insert>
-
 
 </mapper>
