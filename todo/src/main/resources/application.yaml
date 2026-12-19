@@ -3,9 +3,11 @@ spring:
     name: todo
   datasource:
     driver-class-name: org.postgresql.Driver
-    url: jdbc:postgresql://localhost:5432/postgres
-    username: jeongtaeyang
+    url: jdbc:postgresql://localhost:5432/mydb
+    username: hg
     password: 1234
 mybatis:
   mapper-locations:
     - classpath:mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true

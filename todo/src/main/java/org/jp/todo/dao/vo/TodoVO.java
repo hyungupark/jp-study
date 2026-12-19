@@ -4,36 +4,37 @@ import lombok.Getter;
 import lombok.Setter;
 import org.jp.todo.dto.TodoDTO;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 @Getter
 @Setter
 public class TodoVO {
 
-    private Integer id;
+    private int id;
 
     private String title;
 
     private String content;
 
-    private Boolean completed;
+    private boolean completed;
 
-    private Timestamp createdAt;
+    private LocalDateTime createdAt;
 
-    private Integer categoryId;
+    private int categoryId;
 
-    private String Name;
+    private String categoryName;
 
     public TodoDTO toDto() {
-        TodoDTO dto = new TodoDTO();
-        dto.setId(this.id);
-        dto.setTitle(this.title);
-        dto.setContent(this.content);
-        dto.setCompleted(this.completed);
-        dto.setCreatedAt(this.createdAt);
-        dto.setCategoryId(this.categoryId);
-        dto.setName(this.Name);
-        return dto;
+        return TodoDTO
+                .builder()
+                .id(this.id)
+                .title(this.title)
+                .content(this.content)
+                .completed(this.completed)
+                .createdAt(this.createdAt)
+                .categoryId(this.categoryId)
+                .categoryName(this.categoryName)
+                .build();
     }
 
 }

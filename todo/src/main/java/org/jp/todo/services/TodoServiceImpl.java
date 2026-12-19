@@ -4,6 +4,8 @@ import lombok.RequiredArgsConstructor;
 import org.jp.todo.dao.TodoDao;
 import org.jp.todo.dao.vo.TodoVO;
 import org.jp.todo.dto.TodoDTO;
+import org.jp.todo.dto.TodoInsertInDTO;
+import org.jp.todo.dto.TodoSearchInDTO;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -15,8 +17,8 @@ public class TodoServiceImpl implements TodoService {
     private final TodoDao todoDao;
 
     @Override
-    public List<TodoDTO> getAllData() {
-        return todoDao.selectTodoList()
+    public List<TodoDTO> getTodoList(TodoSearchInDTO todoSearchInDTO) {
+        return todoDao.selectTodoList(todoSearchInDTO)
                 .stream()
                 .map(TodoVO::toDto)
                 .toList();
@@ -38,34 +40,32 @@ public class TodoServiceImpl implements TodoService {
 
     @Override
     public String updateTodoById(TodoDTO tododto) {
-            int effectedRow = todoDao.updateTodoById(tododto);
-            if (effectedRow > 0) {
-                return "Data has been updated " + tododto.getId();
-            }
+        int effectedRow = todoDao.updateTodoById(tododto);
+        if (effectedRow > 0) {
+            return "Data has been updated " + tododto.getId();
+        }
         return "No data has been updated";
     }
 
     @Override
     public String updateTodoByCategoryId(TodoDTO tododto) {
-            int effectedRow = todoDao.updateTodoByCategoryId(tododto);
-            if (effectedRow > 0) {
-                return "Data has been updated " + tododto.getId();
-            }
+        int effectedRow = todoDao.updateTodoByCategoryId(tododto);
+        if (effectedRow > 0) {
+            return "Data has been updated " + tododto.getId();
+        }
         return "No data has been updated";
     }
 
     @Override
-    public String insertTodoById(TodoDTO tododto) {
-
-        int num = todoDao.selectCategoryID(tododto);
+    public String insertTodoById(TodoInsertInDTO insertDTO) {
+        int num = todoDao.selectCategoryID(insertDTO.getCategoryId());
 
         if (num > 0) {
-
-            int effectRow = todoDao.insertTodoById(tododto);
+            int effectRow = todoDao.insertTodoById(insertDTO);
             if (effectRow > 0) {
                 return "Data has been created";
             }
-        } else if ( num == 0 ) {
+        } else if (num == 0) {
             return "The Category ID don't exist";
         }
         return "Data has been not created";

@@ -1,26 +1,28 @@
 package org.jp.todo.dto;
 
+import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 @Getter
 @Setter
+@Builder
 public class TodoDTO {
 
-    private Integer id;
+    private int id;
 
     private String title;
 
     private String content;
 
-    private Boolean completed;
+    private boolean completed;
 
-    private Timestamp createdAt;
+    private LocalDateTime createdAt;
 
-    private Integer categoryId;
+    private int categoryId;
 
-    private String name;
+    private String categoryName;
 
 }

@@ -1,12 +1,14 @@
 package org.jp.todo.services;
 
 import org.jp.todo.dto.TodoDTO;
+import org.jp.todo.dto.TodoInsertInDTO;
+import org.jp.todo.dto.TodoSearchInDTO;
 
 import java.util.List;
 
 public interface TodoService {
 
-    List<TodoDTO> getAllData();
+    List<TodoDTO> getTodoList(TodoSearchInDTO todoSearchInDTO);
 
     TodoDTO getIdData(Integer id);
 
@@ -16,5 +18,6 @@ public interface TodoService {
 
     String updateTodoByCategoryId(TodoDTO tododto);
 
-    String insertTodoById(TodoDTO todoDTO);
+    String insertTodoById(TodoInsertInDTO insertDTO);
+
 }

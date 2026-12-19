@@ -4,16 +4,23 @@
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="org.jp.todo.dao.TodoDao">
 
-    <select id="selectTodoList" resultType="org.jp.todo.dao.vo.TodoVO">
+    <select id="selectTodoList" parameterType="org.jp.todo.dto.TodoSearchInDTO" resultType="org.jp.todo.dao.vo.TodoVO">
         SELECT a.ID            AS ID
              , a.TITLE         AS TITLE
              , a.CONTENT       AS CONTENT
              , a.COMPLETED     AS COMPLETED
              , a.CREATED_AT    AS CREATED_AT
-             , b.name          AS CATEGORY_NAME
+             , b.NAME          AS CATEGORY_NAME
           FROM TODO a
                INNER JOIN CATEGORY b
                    ON b.ID = a.CATEGORY_ID
+         WHERE 1 = 1
+        <if test='id != null and id != ""'>
+           AND a.ID = #{id}
+        </if>
+        <if test='categoryId != null and categoryId != ""'>
+           AND b.ID = #{categoryId}
+        </if>
     </select>
 
     <select id="selectTodoById" parameterType="int" resultType="org.jp.todo.dao.vo.TodoVO">
@@ -29,10 +36,10 @@
          WHERE a.ID = #{id}
     </select>
 
-    <select id="selectCategoryID" resultType="int" parameterType="org.jp.todo.dto.TodoDTO">
-        SELECT COUNT(*)         AS CNT
-         FROM CATEGORY a
-        WHERE a.ID = #{categoryId}
+    <select id="selectCategoryID" resultType="int" parameterType="int">
+        SELECT COUNT(*)    AS CNT
+          FROM CATEGORY a
+         WHERE a.ID = #{categoryId}
     </select>
 
     <delete id="deleteTodoById" parameterType="int">
@@ -52,8 +59,9 @@
          WHERE ID = #{id}
     </update>
 
-    <insert id="insertTodoById" parameterType="org.jp.todo.dto.TodoDTO">
-        INSERT INTO TODO (
+    <insert id="insertTodoById" parameterType="org.jp.todo.dto.TodoInsertInDTO">
+        INSERT INTO
+        TODO (
               TITLE
             , CONTENT
             , CATEGORY_ID
